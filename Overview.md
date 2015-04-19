@@ -198,9 +198,8 @@ The syntax is:
 * `trepanjs -p <pid>` &ndash; Connects to the process via the `pid`
 * `trepanjs <URI>` &ndash; Connects to the process via the URI such as localhost:5858
 
-<a name="diff">
+<a name="diff"/>
 ## Differences from gdb and the Trepanning debugger family
-</a>
 
 For those that are used to the *nodejs* debugger command set, note that I've added an
 *alias* command you used to get those other names in. Here is a table of differences:
