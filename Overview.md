@@ -184,7 +184,7 @@ breakpoint)
 * `showArgs` &ndash; debugged program invocation arguments. These are used on `run` and `restart`
 * `version` &ndash Display v8's version
 
-<a name='advanced'>
+<a name="advanced">
 ## Advanced Usage
 </a>
 
@@ -198,7 +198,7 @@ The syntax is:
 * `trepanjs -p <pid>` &ndash; Connects to the process via the `pid`
 * `trepanjs <URI>` &ndash; Connects to the process via the URI such as localhost:5858
 
-<a name='diff'>
+<a name="diff">
 ## Differences from gdb and the Trepanning debugger family
 </a>
 
