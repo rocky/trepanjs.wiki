@@ -1,15 +1,20 @@
-* Example
-*  Watchers
-* Commands reference
-  * Stepping
-  * Breakpoints
-  * Info
-  * Execution control
-  * Various
-* Advanced Usage
-* Differences from gdb and the Trepanning debugger family
+##### Table of Contents
 
+* [Debugger](#debugger)
+  * [Example](#example)
+  *  Watchers
+  * [Command Reference](#cmd-ref)
+    * Stepping
+    * Breakpoints
+    * Info
+    * Execution control
+    * Various
+  * [Advanced Usage](#advanced)
+  * [Differences from gdb and the Trepanning debugger family](#diff)
+
+<a name="debugger">
 # Debugger
+</a>
 
     Stability: 3 - Beta
 
@@ -22,7 +27,9 @@ have forked the built-in debugger client in nodejs to adapt it to be
 more featureful and follow the *gdb* and *trepan* command set better.
 
 
+<a name="example">
 ## Example
+</a>
 
 To use this debugger, run the `trepanjs` script. For example:
 
@@ -94,7 +101,9 @@ using the debugger's *eval()* command, e.g. `eval('x')
 The `next` command steps over to the next line. There are a few other
 commands available and more to come. Type `help` to see others.
 
+<a name="watchers">
 ## Watchers
+</a>
 
 You can watch expression and variable values while debugging your code.
 On every breakpoint each expression from the watchers list will be evaluated
@@ -105,7 +114,9 @@ To start watching an expression, type `watch("my_expression")`. `watchers`
 prints the active watchers. To remove a watcher, type
 `unwatch("my_expression")`.
 
-## Command reference
+<a name="cmd-ref">
+## Command Reference
+</a>
 
 ### Stepping Commands
 
@@ -173,7 +184,9 @@ breakpoint)
 * `showArgs` &ndash; debugged program invocation arguments. These are used on `run` and `restart`
 * `version` &ndash Display v8's version
 
+<a name='advanced'>
 ## Advanced Usage
+</a>
 
 The V8 debugger can be enabled and accessed either by starting via *trepanjs*
 or by signaling an existing Node process with `SIGUSR1`.
@@ -185,7 +198,9 @@ The syntax is:
 * `trepanjs -p <pid>` &ndash; Connects to the process via the `pid`
 * `trepanjs <URI>` &ndash; Connects to the process via the URI such as localhost:5858
 
+<a name='diff>
 ## Differences from gdb and the Trepanning debugger family
+</diff>
 
 For those that are used to the *nodejs* debugger command set, note that I've added an
 *alias* command you used to get those other names in. Here is a table of differences:
