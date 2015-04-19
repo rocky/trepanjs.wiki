@@ -33,6 +33,7 @@ breakpoint.
 
 For example, suppose `myscript.js` looked like this:
 
+```javascript
     // myscript.js
     x = 5;
     setTimeout(function () {
@@ -40,6 +41,7 @@ For example, suppose `myscript.js` looked like this:
       console.log("world");
     }, 1000);
     console.log("hello");
+```
 
 Then once the debugger is run, it will break on line 4.
 
