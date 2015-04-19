@@ -198,7 +198,7 @@ The syntax is:
 * `trepanjs -p <pid>` &ndash; Connects to the process via the `pid`
 * `trepanjs <URI>` &ndash; Connects to the process via the URI such as localhost:5858
 
-<a name='diff>
+<a name="diff">
 ## Differences from gdb and the Trepanning debugger family
 </a>
 
