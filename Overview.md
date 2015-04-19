@@ -200,7 +200,7 @@ The syntax is:
 
 <a name='diff>
 ## Differences from gdb and the Trepanning debugger family
-</diff>
+</a>
 
 For those that are used to the *nodejs* debugger command set, note that I've added an
 *alias* command you used to get those other names in. Here is a table of differences:
