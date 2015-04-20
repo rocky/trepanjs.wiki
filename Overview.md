@@ -2,13 +2,13 @@
 
 * [Debugger](#debugger)
   * [Example](#example)
-  *  Watchers
+  *  [Watchers](#watchers)
   * [Command Reference](#cmd-ref)
-    * Stepping
-    * Breakpoints
-    * Info
-    * Execution control
-    * Various
+    * [Stepping](#stepping)
+    * [Breakpoints](#brkpts)
+    * [Info](#info)
+    * [Execution control](#ctrl)
+    * [Various](#various)
   * [Advanced Usage](#advanced)
   * [Differences from gdb and the Trepanning debugger family](#diff)
 
@@ -101,9 +101,8 @@ using the debugger's *eval()* command, e.g. `eval('x')
 The `next` command steps over to the next line. There are a few other
 commands available and more to come. Type `help` to see others.
 
-<a name="watchers">
+<a name="watchers"/>
 ## Watchers
-</a>
 
 You can watch expression and variable values while debugging your code.
 On every breakpoint each expression from the watchers list will be evaluated
@@ -114,10 +113,10 @@ To start watching an expression, type `watch("my_expression")`. `watchers`
 prints the active watchers. To remove a watcher, type
 `unwatch("my_expression")`.
 
-<a name="cmd-ref">
+<a name="cmd-ref"/>
 ## Command Reference
-</a>
 
+<a name="stepping"/>
 ### Stepping Commands
 
 * `cont`, `c` &ndash; Continue execution
@@ -126,6 +125,7 @@ prints the active watchers. To remove a watcher, type
 * `finish`, &ndash; Step out
 * `pause` &ndash; Pause running code (like pause button in Developer Tools)
 
+<a name="brkpts"/>
 ### Breakpoints
 
 * `setBreakpoint()`, `sb()` &ndash; Set breakpoint on current line
@@ -160,6 +160,7 @@ isn't loaded yet:
      25
     debug>
 
+<a name="info"/>
 ### Info
 
 * `backtrace`, `bt` &ndash; Print backtrace of current execution frame
@@ -171,6 +172,7 @@ isn't loaded yet:
 breakpoint)
 * `shell` &ndash; Open node repl but evaluation is in debugging script's context.
 
+<a name="ctrl"/>
 ### Execution control
 
 * `run` &ndash; Run script (automatically runs on debugger's start)
@@ -178,13 +180,14 @@ breakpoint)
 * `kill` &ndash; Kill child Javascript process
 * `quit` `q`, `exit` &ndash; terminate debugger
 
+<a name="various"/>
 ### Various
 
 * `infoFiles` &ndash; List all loaded scripts
 * `showArgs` &ndash; debugged program invocation arguments. These are used on `run` and `restart`
 * `version` &ndash Display v8's version
 
-<a name="advanced">
+<a name="advanced"/>
 ## Advanced Usage
 </a>
 
