@@ -213,6 +213,17 @@ For those that are used to the *nodejs* debugger command set, note that I've add
     <th>nodejs</th>
   </tr>
   <tr>
+    <td>breakpoints</td>
+    <td>infoBreakpoints</td>
+  <tr>
+    <td>display</td>
+    <td>watch</td>
+  </tr>
+  <tr>
+    <td>undisplay</td>
+    <td>unwatch</td>
+  </tr>
+  <tr>
     <td>infoFiles</td>
     <td>scripts</td>
   </tr>
@@ -223,6 +234,10 @@ For those that are used to the *nodejs* debugger command set, note that I've add
   <tr>
     <td>shell</td>
     <td>repl</td>
+  </tr>
+  <tr>
+    <td>show('version')</td>
+    <td>version</td>
   </tr>
 </table>
 
