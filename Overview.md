@@ -39,7 +39,7 @@ To use this debugger, run the `trepanjs` script. For example:
     % trepanjs example/myscript.js
     debugger listening on port 5858
     connecting to port 5858... ok
-    (break in example/myscript.js:2)
+    break in example/myscript.js:2
       1 // myscript.js
     > 2 x = 5;
       3 setTimeout(function () {
@@ -121,7 +121,7 @@ prints the active watchers. To remove a watcher, type
 * `cont`, `continue`, `c` &ndash; Continue execution
 * `next`, `n` &ndash; Step over
 * `step`, `s` &ndash; Step in
-* `finish`, &ndash; Step out
+* `finish`, `fin` &ndash; Step out
 * `pause` &ndash; Pause running code (like pause button in Developer Tools)
 
 <a name="brkpts"/>
@@ -145,19 +145,19 @@ isn't loaded yet:
       1 var mod = require('./mod.js');
       2 mod.hello();
       3 mod.hello();
-    debug> setBreakpoint('mod.js', 23)
+    (trepanjs) setBreakpoint('mod.js', 23)
     Warning: script 'mod.js' was not loaded yet.
       1 var mod = require('./mod.js');
       2 mod.hello();
       3 mod.hello();
-    debug> c
+    (trepanjs) c
     break in test/fixtures/break-in-module/mod.js:23
      21
      22 exports.hello = function() {
      23   return 'hello from module';
      24 };
      25
-    debug>
+    (trepanjs)
 
 <a name="state"/>
 ### Program State
@@ -180,12 +180,12 @@ the starting line, then it is taken to be a count. So `list(43,3)` is the same t
 
 * `show('args')` &ndash; debugged program invocation arguments. These are used on `run` and `restart`
 * `show('listSize')` &ndash; number of lines displayed in a `list` command
-* `show('version')` &ndash; Display v8's version
+* `show('version')` &ndash; Display trepanjs' and v8's version
 * `show('width)` &ndash; terminal width
 
 <a name="info"/>
 ### Info
-* `infoBreakpoints` &ndash; List registed breakpoints
+* `infoBreakpoints` &ndash; List registered breakpoints
 * `infoDisplay` &ndash; List all displays
 * `infoFiles` &ndash; List all loaded scripts
 
@@ -252,15 +252,15 @@ that get evaluated are Javascript commands. So when you need to pass
 arguments to a debugger command you enclose it in parenthesis.  For
 example:
 
-    list(5)  // lists 5 lines
+    list(5)  // list source code starting from line 5
 
-Running `list 5` as you might do in gdb will produce an error like this:
+Running `list 5` as you might do in *gdb* will produce an error like this:
 
     (trepanjs) list 5
     SyntaxError: Unexpected number
         at Interface.controlEval ...
 
-In cases, like the *list* command, where all parameters are optional,
-it is okay to leave off the parenthesis. The evaluator will detect
-that parenthesis were left off, and then supply an empty set. So
-`list` will effectively be turned into `list()`.
+In cases, like the *list* command, where all parameters are optional, it is okay to leave off the parenthesis. The evaluator will detect that parenthesis were left off, and then supply an empty set. So `list` will effectively be turned into `list()`.
+
+And while on the topic of the *list* command...  Although the command name hasn't changed, the way it works behaves differently. The one
+here is more like *gdb*. Subsequent *list* commands continue from where you last left off. And if you supply a number parameter, it is the starting line location, not a number of lines before and after the current line. To specify how many lines to list, use `set(listSize, <count>)`.
