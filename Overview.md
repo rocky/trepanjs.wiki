@@ -70,23 +70,22 @@ Then once the debugger is run, it will break on line 4.
     node ./bin/trepanjs --no-highlight example/myscript.js 3 5
     debugger listening on port 5858
     connecting to port 5858... ok
-    (break in example/myscript.js:2)
+    break in example/myscript.js:2
       1 // myscript.js
     > 2 x = 5;
       3 setTimeout(function () {
     (trepanjs) continue
     hello
-    (break in example/myscript.js:4)
+    break in example/myscript.js:4
       3 setTimeout(function () {
     > 4   debugger;
       5   console.log("world");
-    (trepanjs)
-    debug> next
-	(break in example/myscript.js:5)
+    (trepanjs) next
+	break in example/myscript.js:5
       4   debugger;
     > 5   console.log("world");
       6 }, 1000);
-    debug> shell
+    (trepanjs) shell
     Press Ctrl + C (SIGINT) to leave debug repl; .help gives REPL help
     > x
     5
@@ -165,11 +164,8 @@ isn't loaded yet:
 
 * `backtrace`, `bt` &ndash; Print backtrace of current execution frame
 * `list()` &ndash; List scripts source code. You can also give a starting line
-and an ending line
-* `watch(expr)` &ndash; Add expression to watch list
-* `unwatch(expr)` &ndash; Remove expression from watch list
-* `watchers` &ndash; List all watchers and their values (automatically listed on each
-breakpoint)
+and an ending line breakpoint like this: `list(43,45)`. If the ending line is less than
+the starting line, then it is taken to be a count. So `list(43,3)` is the same thing.
 * `shell` &ndash; Open node repl but evaluation is in debugging script's context.
 
 <a name="ctrl"/>
@@ -177,8 +173,7 @@ breakpoint)
 
 * `run` &ndash; Run script (automatically runs on debugger's start)
 * `restart` &ndash; Restart script
-* `kill` &ndash; Kill child Javascript process
-* `quit` `q`, `exit` &ndash; terminate debugger
+* `quit` `q`, `exit` &ndash; terminate debugger. You can pass a number to set the exit code. For example `quit(1)` will quit with exit code 1. The default exit code is 0.
 
 <a name="show"/>
 ### Show
