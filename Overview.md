@@ -2,12 +2,15 @@
 
 * [Debugger](#debugger)
   * [Example](#example)
-  *  [Watchers](#watchers)
+  *  [Displays](#displays)
   * [Command Reference](#cmd-ref)
     * [Stepping](#stepping)
     * [Breakpoints](#brkpts)
-    * [Info](#info)
+    * [Program State](#state)
     * [Execution control](#ctrl)
+    * [Set](#set)
+    * [Show](#show)
+    * [Info](#info)
     * [Various](#various)
   * [Advanced Usage](#advanced)
   * [Differences from gdb and the Trepanning debugger family](#diff)
@@ -71,7 +74,7 @@ Then once the debugger is run, it will break on line 4.
       1 // myscript.js
     > 2 x = 5;
       3 setTimeout(function () {
-    (trepanjs) cont
+    (trepanjs) continue
     hello
     (break in example/myscript.js:4)
       3 setTimeout(function () {
@@ -90,28 +93,25 @@ Then once the debugger is run, it will break on line 4.
     > 2+2
     %
 
-As shown above, we use the debugger command `cont` instead of the gdb
-command `continue` because *continue* is a Javascript reserved word.
-
 The `shell` command allows you to evaluate code remotely. Right now,
 leaving the Javascript REPL leaves the debugger as well. Without going
 into a fill REPL as the *shell* command , you can force evaluation
-using the debugger's *eval()* command, e.g. `eval('x')
+using the debugger's *eval()* command, e.g. `eval('x')`.
 
 The `next` command steps over to the next line. There are a few other
 commands available and more to come. Type `help` to see others.
 
-<a name="watchers"/>
-## Watchers
+<a name="displays"/>
+## Displays
 
-You can watch expression and variable values while debugging your code.
-On every breakpoint each expression from the watchers list will be evaluated
+You can display expression and variable values while debugging your code.
+On every breakpoint each expression from the display list will be evaluated
 in the current context and displayed just before the breakpoint's source code
 listing.
 
-To start watching an expression, type `watch("my_expression")`. `watchers`
+To start watching an expression, type `display("my_expression")`. `infoDisplay`
 prints the active watchers. To remove a watcher, type
-`unwatch("my_expression")`.
+`undisplay("my_expression")`.
 
 <a name="cmd-ref"/>
 ## Command Reference
@@ -119,7 +119,7 @@ prints the active watchers. To remove a watcher, type
 <a name="stepping"/>
 ### Stepping Commands
 
-* `cont`, `c` &ndash; Continue execution
+* `cont`, `continue`, `c` &ndash; Continue execution
 * `next`, `n` &ndash; Step over
 * `step`, `s` &ndash; Step in
 * `finish`, &ndash; Step out
@@ -160,12 +160,12 @@ isn't loaded yet:
      25
     debug>
 
-<a name="info"/>
-### Info
+<a name="state"/>
+### Program State
 
 * `backtrace`, `bt` &ndash; Print backtrace of current execution frame
-* `list(5)` &ndash; List scripts source code with 5 line context (5 lines before and
-4 after)
+* `list()` &ndash; List scripts source code. You can also give a starting line
+and an ending line
 * `watch(expr)` &ndash; Add expression to watch list
 * `unwatch(expr)` &ndash; Remove expression from watch list
 * `watchers` &ndash; List all watchers and their values (automatically listed on each
@@ -180,12 +180,19 @@ breakpoint)
 * `kill` &ndash; Kill child Javascript process
 * `quit` `q`, `exit` &ndash; terminate debugger
 
-<a name="various"/>
-### Various
+<a name="show"/>
+### Show
 
+* `show('args')` &ndash; debugged program invocation arguments. These are used on `run` and `restart`
+* `show('listSize')` &ndash; number of lines displayed in a `list` command
+* `show('version')` &ndash; Display v8's version
+* `show('width)` &ndash; terminal width
+
+<a name="info"/>
+### Info
+* `infoBreakpoints` &ndash; List registed breakpoints
+* `infoDisplay` &ndash; List all displays
 * `infoFiles` &ndash; List all loaded scripts
-* `showArgs` &ndash; debugged program invocation arguments. These are used on `run` and `restart`
-* `version` &ndash Display v8's version
 
 <a name="advanced"/>
 ## Advanced Usage
