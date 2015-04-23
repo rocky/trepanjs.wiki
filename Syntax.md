@@ -14,11 +14,11 @@ list 5
 
 *Note: the parameter 5 here means the first line to list, and isn't involved in the calculation of how many lines to list as it is in node's debugger.*
 
-Part of the motivation for doing this, I suspect, is debugger coding simplicity: the debugger reads in what you type and evaluates the line. If the line is a debugger command, great! If it is some other valid JavaScript (in the context of the debugger), well, that's okay too. But note this is in the debugger's context, not the debugged program's context.
+Part of the motivation for doing this, I suspect, is debugger coding simplicity: the debugger reads in what you type and evaluates the line. If the line is a debugger command, great! If it is some other valid JavaScript (in the context of the debugger), well, that's okay too. But note evaluation is not the debugged program's context, but rather some blank-slate context. If you want to evaluation an expression in the context of the debugged program use the *eval* command or go into a shell with the *shell* command.
 
-But I suppose one could argue that issuing the debugger commands using JavaScript syntax is more natural than a shell-type command syntax. And because it's an intriguing idea, I'm going with it for now. But I'd be curious to learn how others feel.
+I suppose one could argue that issuing the debugger commands using JavaScript syntax is more natural than a shell-type command syntax. And because it's an intriguing idea, I'm going with it for now. But I'd be curious to learn how others feel.
 
-However working this way is not without some drawbacks. The most notable hidden consequence is that some common *gdb* command names can't be used. Most notably: *continue*, and *break*.
+However working this way is not without some drawbacks. The most notable hidden consequence is that some common *gdb* command names can't be used because they are JavaScript reserved words. Most notably: *continue*, and *break*.
 
 Huh? If you've used this debugger, you'll notice that the corresponding *gdb* command is run when you type those commands at a prompt. So let me explain...
 
@@ -29,3 +29,5 @@ Here is another feature of the string preprocessing that is done. Originally in 
 Of course, as user of *gdb*-like debuggers, user I prefer not having to give parenthesis, especially empty parenthesis. So this is great. But now what happens if one day, if I would like to add parameters to some of those commands. Actually, this did happen when I wanted to extend `quit` so that it took an optional exitcode parameter. And note that in *gdb*, all of those commands cited before do take an optional number parameters. I think it would be horrible to now force users of the debugger to change syntax.
 
 So what I've done is in that string munging phase before evaluation add a set of parenthesis I see that the first word is a valid debugger command but the first word isn't followed by anything. In other words, I turn `quit` into `quit()` before evaluation. Of course, if you typed `quit(5)`, I leave that alone.
+
+There other disadvantages of the current approach are much lesser in nature and have to do with the amount of control over giving errors and confusion of running an evaluation not in the context of the debugged program.
