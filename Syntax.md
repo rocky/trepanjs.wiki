@@ -30,4 +30,4 @@ Of course, as user of *gdb*-like debuggers, user I prefer not having to give par
 
 So what I've done is in that string munging phase before evaluation add a set of parenthesis when I see that the first word is a valid debugger command but the first word isn't followed by anything. In other words, I turn `quit` into `quit()` before evaluation. Of course, if you typed `quit(5)`, I leave that alone.
 
-There other disadvantages of the current approach are much lesser in nature and have to do with the amount of control over giving errors and confusion of running an evaluation not in the context of the debugged program.
+There other disadvantages of the current approach that have to do with the amount of control over giving errors and confusion of running an evaluation not in the context of the debugged program. But since these are minor, I won't mention here.
