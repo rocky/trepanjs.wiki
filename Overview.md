@@ -105,7 +105,7 @@ commands available and more to come. Type `help` to see others.
 <a name="displays"/>
 ### Displays
 
-* `display`, &ndash; add a display expression
+* `display` &ndash; add a display expression
 * `undisplay` &ndash; remove a previously set display expression
 
 You can display expression and variable values while debugging your code.
