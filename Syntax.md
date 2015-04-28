@@ -28,6 +28,8 @@ Here is another feature of the string preprocessing that is done. Originally in 
 
 Of course, as user of *gdb*-like debuggers, user I prefer not having to give parenthesis, especially empty parenthesis. So this is great. But now what happens if one day, if I would like to add parameters to some of those commands. Actually, this did happen when I wanted to extend `quit` so that it took an optional exitcode parameter. And note that in *gdb*, all of those commands cited before do take an optional number parameters. I think it would be horrible to now force users of the debugger to change syntax.
 
-So what I've done is in that string munging phase before evaluation add a set of parenthesis when I see that the first word is a valid debugger command but the first word isn't followed by anything. In other words, I turn `quit` into `quit()` before evaluation. Of course, if you typed `quit(5)`, I leave that alone.
+So what I've done is in that string-munging phase before evaluation add a set of parenthesis when I see that the first word is a valid debugger command but the first word isn't followed by anything. In other words, I turn `quit` into `quit()` before evaluation. Of course, if you typed `quit(5)`, I leave that alone.
+
+And I've extended this string-munging to include the most common case of two words without parenthesis. So in the example first cited above `list 5` is accepted and turned into `list(5)`.
 
 There other disadvantages of the current approach that have to do with the amount of control over giving errors and confusion of running an evaluation not in the context of the debugged program. But since these are minor, I won't mention here.
