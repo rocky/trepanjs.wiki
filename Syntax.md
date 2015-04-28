@@ -30,6 +30,6 @@ Of course, as user of *gdb*-like debuggers, user I prefer not having to give par
 
 So what I've done is in that string-munging phase before evaluation add a set of parenthesis when I see that the first word is a valid debugger command but the first word isn't followed by anything. In other words, I turn `quit` into `quit()` before evaluation. Of course, if you typed `quit(5)`, I leave that alone.
 
-And I've extended this string-munging to include the most common case of two words without parenthesis. So in the example first cited above `list 5` is accepted and turned into `list(5)`.
+And I've extended this string-munging to include the most common case of two words without parenthesis. So in the example first cited above `list 5` is accepted and turned into `list(5)`. But note string parameters still have to be marked as strings. So you still need `help '*'` or `help('*')` rather than `help *`.
 
 There other disadvantages of the current approach that have to do with the amount of control over giving errors and confusion of running an evaluation not in the context of the debugged program. But since these are minor, I won't mention here.
