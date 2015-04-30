@@ -226,7 +226,7 @@ For those that are used to the *nodejs* debugger command set, note that I've add
     <th>nodejs</th>
   </tr>
   <tr>
-    <td>infoBreakpoints</td>
+    <td>info('breakpoints')</td>
     <td>breakpoints</td>
   <tr>
     <td>display</td>
@@ -237,7 +237,7 @@ For those that are used to the *nodejs* debugger command set, note that I've add
     <td>unwatch</td>
   </tr>
   <tr>
-    <td>infoFiles</td>
+    <td>info('files')</td>
     <td>scripts</td>
   </tr>
   <tr>
