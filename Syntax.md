@@ -14,7 +14,7 @@ list 5
 
 *Note: the parameter 5 in trepanjs means the first line to list as would be the case in gdb; it isn't involved in the calculation of how many lines to list as it is in node's debugger.*
 
-Part of the motivation for doing this, I suspect, is debugger coding simplicity: the debugger reads in what you type and evaluates the line. If the line is a debugger command, great! If it is some other valid JavaScript (in the context of the debugger), well, that's okay too. But note evaluation is not the debugged program's context, but rather some blank-slate context. If you want to evaluation an expression in the context of the debugged program use the *eval* command or go into a shell with the *shell* command.
+Part of the motivation for doing this, I suspect, is debugger coding simplicity: the debugger reads in what you type and evaluates the line. If the line is a debugger command, great! If it is some other valid JavaScript, well, that's okay too. But note evaluation is not the debugged program's context, but rather some blank-slate context. If you want to evaluation an expression in the context of the debugged program use the *eval* command or go into a shell with the *shell* command.
 
 I suppose one could argue that issuing the debugger commands using JavaScript syntax is more natural than a shell-type command syntax. And because it's an intriguing idea, I'm going with it for now. But I'd be curious to learn how others feel.
 
