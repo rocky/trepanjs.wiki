@@ -25,7 +25,7 @@
 
 V8 comes with an extensive debugger which is accessible out-of-process
 via a simple
-[TCP protocol](http://code.google.com/p/v8/wiki/DebuggerProtocol).  I
+[TCP protocol](https://code.google.com/p/v8-wiki/wiki/DebuggerProtocol).  I
 have forked the built-in debugger client in nodejs to adapt it to be
 more featureful and follow the *gdb* and *trepan* command set better.
 
