@@ -2,11 +2,8 @@
 * unalias command? 
 * startup script, .e.g .trepanjsrc
 * eval in the context of the debugger
-* infoLocals, infoGlobals
-* infoXXX -> info('XXX')
-* frame commands: up, down, frame
-* command to exit shell REPL
-* shell REPL command to run a debugger command. "step" might be nice
+* info('locals'), info('globals')
 * introspection commands like "whatis"? 
+* help('syntax') should show wiki Syntax.md
 
 Any volunteers?
