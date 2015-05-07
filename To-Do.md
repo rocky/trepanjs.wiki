@@ -1,6 +1,6 @@
-* In backtrace, show more info in call sequence, e.g function and arg names, receiver/function call
+* In backtrace, distinguish receiver call from function call
 * allow source-code listing other files via the frame. But more can be done and more reliable syntax highlighting can be done via a linecache module
-* uncaught execption bug 
+* uncaught exception bug 
 * understand what's up with -pid. 
 * info('globals')
 * better markdown: reflow and sectioning
