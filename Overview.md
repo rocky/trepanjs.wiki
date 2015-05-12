@@ -166,8 +166,7 @@ On every breakpoint each expression from the display list will be evaluated
 in the current context and displayed just before the breakpoint's source code
 listing.
 
-To start watching an expression, type `display("my_expression")`. `infoDisplay`
-prints the active watchers. To remove a watcher, type
+To start watching an expression, type `display("my_expression")`. `info('display')` prints the active watchers. To remove a watcher, type
 `undisplay("my_expression")`.
 
 <a name="stepping"/>
@@ -247,9 +246,14 @@ the starting line, then it is taken to be a count. So `list(43,3)` is the same t
 
 <a name="info"/>
 ### Info
+* `info('args)` &ndash; List argument variables of a stack frame
 * `info('breakpoints')` &ndash; List registered breakpoints
 * `info('display')` &ndash; List all displays
 * `info('files')` &ndash; List all loaded scripts
+* `info('frame)` &ndash; List information about a stack frame
+* `info('locals)` &ndash; Show the local variables of a stack frame
+* `info('program)` &ndash; Execution status of the program
+* `info('return)` &ndash; Show return value
 
 <a name="diff"/>
 ## Differences from gdb and the Trepanning debugger family
@@ -267,7 +271,7 @@ Frame-changing commands, *up*, *down*, and *frame* have been
 added. Evaluation changes with the context of the current frame set.
 
 Evaluation of input whose first token is not a debugger command is
-done in the context of the debugged program. This differes from *node
+done in the context of the debugged program. This differs from *node
 debug*. If you have a variable *myvar* in your program, and you enter
 `myvar`, you'll see that value. In *node debug*, you'll get a
 reference error because *myvar* is not a debugger command.
