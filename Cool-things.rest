@@ -11,15 +11,17 @@ debugged program when what you type isn't a debugger command. Suppose
 you have a local variable *timeStep*, you can see the value of this by
 just typing *timeStep*. Suppose this is your program:
 
-::
+
+
     function simulate() { return; };
     for (var timeStep = 0; timeStep < 10; timeStep++ ) {
       simulate()
     }
 
+
 Here is part of a session:
 
-::
+
     trepanjs /tmp/ts.js
     debugger listening on port 5858
     connecting to port 5858... ok
@@ -76,7 +78,7 @@ And speaking of expressions, sometimes you don't want to evaluate all
 of the statement but some expression-y part of it. That's where
 `eval?` comes in. It uses the following string translations:
 
-::
+
 
    {if|while} (<expr>) ... => <expr>
    return <expr>       => <expr>
@@ -103,7 +105,7 @@ The `backtrace` command shows function names and parameter names when
 in the callstack when the frame was called inside a function. For
 example:
 
-::
+
  (trepanjs) bt
     ->0 gcd(a, b) called from file /tmp/github/trepanjs/example/gcd.js
 	at line 8:5
