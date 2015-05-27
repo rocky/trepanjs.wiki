@@ -14,7 +14,7 @@ list 5
 
 *Note: the parameter 5 in trepanjs means the first line to list as would be the case in gdb; it isn't involved in the calculation of how many lines to list as it is in node's debugger.*
 
-Part of the motivation for doing this, I suspect, is debugger coding simplicity: the debugger reads in what you type and evaluates the line. If the line is a debugger command, great! If it is some other valid JavaScript, well, that's okay too. But note evaluation is not the debugged program's context, but rather some blank-slate context. If you want to evaluation an expression in the context of the debugged program use the *eval* command or go into a shell with the *shell* command.
+Part of the motivation for doing this, I suspect, is debugger coding simplicity: the debugger reads in what you type and evaluates the line. If the line is a debugger command, great! If it is some other valid JavaScript, well, that's okay too. But in "node debug" (and in contrast to *trepanjs*), evaluation is not the debugged program's context, but rather some blank-slate context which contains mostly just the debugger commands.
 
 I suppose one could argue that issuing the debugger commands using JavaScript syntax is more natural than a shell-type command syntax. And because it's an intriguing idea, I'm going with it for now. But I'd be curious to learn how others feel.
 
@@ -33,4 +33,6 @@ So what I've done is in that string-munging phase before evaluation add a set of
 And I've extended this string-munging to include the most common case of two words without parenthesis. So in the example first cited above `list 5` is accepted and turned into `list(5)`. But note string parameters still have to be marked as strings. So you still need `help '*'` or `help('*')` rather than `help *`. And if the command takes more than one argument, you also need the parenthesis. For example: 
 `set("listsize", 10)` rather than `set "listsize", 10`.
 
-There other disadvantages of the current approach that have to do with the amount of control over giving errors and confusion of running an evaluation not in the context of the debugged program. But since these are minor, I won't mention here.
+Finally, when the first token is not a debugger command, evaluation is switched to the context of the debugged program. You can still however use *eval()* which I find more inconvenient since the parameter to it needs to be put in quotes. And you can also go into a node REPL (read-eval-print loop) using the `shell` command. 
+
+There other disadvantages of the current approach for entering command that have to do with the amount of control over giving errors and confusion of running an evaluation not in the context of the debugged program. But since these are minor, I won't mention here.
