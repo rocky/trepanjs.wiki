@@ -37,6 +37,7 @@ Here is part of a session:
     -> 3   simulate()
        4 }
     (trepanjs) timeStep
+    
     1
 
 In *node debug* you would get `ReferenceError: timeStep is not
