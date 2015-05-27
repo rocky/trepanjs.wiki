@@ -35,4 +35,4 @@ And I've extended this string-munging to include the most common case of two wor
 
 Finally, when the first token is not a debugger command, evaluation is switched to the context of the debugged program. You can still however use *eval()* which I find more inconvenient since the parameter to it needs to be put in quotes. And you can also go into a node REPL (read-eval-print loop) using the `shell` command. 
 
-There other disadvantages of the current approach for entering command that have to do with the amount of control over giving errors and confusion of running an evaluation not in the context of the debugged program. But since these are minor, I won't mention here.
+There other disadvantages of the current approach for entering debugger commands that have to do with the amount of control over giving errors and confusion of running an evaluation not in the context of the debugged program. But since these are minor, I won't mention here.
